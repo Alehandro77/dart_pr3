@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'dart:convert';
-
+import 'package:characters/characters.dart';
 
 enum Mood {
     happy,
@@ -50,7 +50,7 @@ void main() {
             
             if (input == null || input.isEmpty) {
                 print('Строка не может быть пустой!');
-                return;
+                continue;
             }
             
             String cleanInput = input.replaceAll('\u{FFFD}', '');
@@ -58,7 +58,7 @@ void main() {
             print('\nАнализ строки "$cleanInput":');
             print('- 16-битных единиц: ${cleanInput.length}');
             print('- Кодовых точек: ${cleanInput.runes.length}');
-            print('- Реальных символов: ${cleanInput.runes.length}');
+            print('- Реальных символов: ${cleanInput.characters.length}');
             
             print('\nПодробный вывод юникода:');
             
@@ -74,7 +74,7 @@ void main() {
 
         } else {
             print('Неизвестная команда');
-            return;
+            continue;
         }
     }
 }
